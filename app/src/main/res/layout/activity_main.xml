@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#12161F">
+
+    <!-- ОСНОВНОЕ ЛОББИ STANDTOP 2 -->
+    <LinearLayout
+        android:id="@+id/lobbyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <!-- Левая панель навигации -->
+        <LinearLayout
+            android:layout_width="90dp"
+            android:layout_height="match_parent"
+            android:background="#0D1017"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="16dp">
+
+            <Button
+                android:id="@+id/btnTabPlay"
+                android:layout_width="76dp"
+                android:layout_height="56dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#FF9800"
+                android:text="ИГРАТЬ"
+                android:textColor="#000000"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnTabInv"
+                android:layout_width="76dp"
+                android:layout_height="56dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1E2430"
+                android:text="СКЛАД"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnTabShop"
+                android:layout_width="76dp"
+                android:layout_height="56dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#1E2430"
+                android:text="КЕЙСЫ"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnTabMarket"
+                android:layout_width="76dp"
+                android:layout_height="56dp"
+                android:backgroundTint="#1E2430"
+                android:text="РЫНОК"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Правая рабочая зона -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Верхняя панель (Профиль + Валюта) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="STANDTOP 2  |  Player_1001"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtGold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:background="#1E2430"
+                    android:padding="8dp"
+                    android:text="G: 500.00"
+                    android:textColor="#FFC107"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtSilver"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#1E2430"
+                    android:padding="8dp"
+                    android:text="C: 1200"
+                    android:textColor="#B0BEC5"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Контент вкладок -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="12dp">
+
+                <!-- Вкладка 1: Лобби -->
+                <RelativeLayout
+                    android:id="@+id/tabPlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/txtEquipped"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:text="ЭКИПИРОВАНО:\nAKR &quot;Treasure Hunter&quot;"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnLaunchGame"
+                        android:layout_width="220dp"
+                        android:layout_height="64dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:backgroundTint="#FF9800"
+                        android:text="ИГРАТЬ"
+                        android:textColor="#000000"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <!-- Вкладка 2: Инвентарь -->
+                <LinearLayout
+                    android:id="@+id/tabInv"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtInvList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Ваш инвентарь:\n• AKR &quot;Treasure Hunter&quot;\n• AWM &quot;Sport V2&quot;"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <!-- Вкладка 3: Кейсы -->
+                <LinearLayout
+                    android:id="@+id/tabShop"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/btnOpenCase"
+                        android:layout_width="200dp"
+                        android:layout_height="100dp"
+                        android:backgroundTint="#D32F2F"
+                        android:text="ОТКРЫТЬ ORIGIN CASE\n(100 G)"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Вкладка 4: Рынок -->
+                <LinearLayout
+                    android:id="@+id/tabMarket"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/btnBuyKarambit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="#2E3748"
+                        android:text="Купить Karambit &quot;Gold&quot; — 350 G"
+                        android:textColor="#FFC107" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ЭКРАН ПРОВЕРКИ И СКАЧИВАНИЯ КЭША -->
+    <LinearLayout
+        android:id="@+id/loaderScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0B0E14"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="STANDTOP 2"
+            android:textColor="#FF9800"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Кэш игры не найден в папке srceng"
+            android:textColor="#B0BEC5"
+            android:textSize="15sp" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_marginTop="16dp"
+            android:max="100"
+            android:progress="0" />
+
+        <Button
+            android:id="@+id/btnDownloadCache"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#FF9800"
+            android:text="СКАЧАТЬ ИГРУ"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
