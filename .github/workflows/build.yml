@@ -20,30 +20,7 @@ jobs:
       - name: Generate Manifest
         run: |
           mkdir -p app/src/main
-          python3 -c '
-          a = "android:"
-          xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
-              <uses-permission {a}name="android.permission.INTERNET" />
-              <uses-permission {a}name="android.permission.READ_EXTERNAL_STORAGE" />
-              <uses-permission {a}name="android.permission.WRITE_EXTERNAL_STORAGE" />
-              <uses-permission {a}name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-              <uses-permission {a}name="android.permission.REQUEST_INSTALL_PACKAGES" />
-              <queries>
-                  <package {a}name="com.valvesoftware.source" />
-                  <package {a}name="in.celest.xash3d.hl" />
-              </queries>
-              <application {a}allowBackup="true" {a}label="StandTop 2" {a}usesCleartextTraffic="true" {a}requestLegacyExternalStorage="true" {a}theme="@style/Theme.AppCompat.NoActionBar">
-                  <activity {a}name=".MainActivity" {a}exported="true" {a}screenOrientation="sensorLandscape" {a}configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action {a}name="android.intent.action.MAIN" />
-                          <category {a}name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>"""
-          open("app/src/main/AndroidManifest.xml", "w").write(xml)
-          '
+          python3 -c 'import base64; open("app/src/main/AndroidManifest.xml", "wb").write(base64.b64decode("PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLklOVEVSTkVUIiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5SRUFEX0VYVEVSTkFMX1NUT1JBR0UiIC8+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLldSSVRFX0VYVEVSTkFMX1NUT1JBR0UiIC8+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLk1BTkFHRV9FWFRFUk5BTF9TVE9SQUdFIiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5SRVFVRVNUX0lOU1RBTExfUEFDS0FHRVMiIC8+CiAgICA8cXVlcmllcz4KICAgICAgICA8cGFja2FnZSBhbmRyb2lkOm5hbWU9ImNvbS52YWx2ZXNvZnR3YXJlLnNvdXJjZSIgLz4KICAgICAgICA8cGFja2FnZSBhbmRyb2lkOm5hbWU9ImluLmNlbGVzdC54YXNoM2QuaGwiIC8+CiAgICA8L3F1ZXJpZXM+CiAgICA8YXBwbGljYXRpb24KICAgICAgICBhbmRyb2lkOmFsbG93QmFja3VwPSJ0cnVlIgogICAgICAgIGFuZHJvaWQ6bGFiZWw9IlN0YW5kVG9wIDIiCiAgICAgICAgYW5kcm9pZDp1c2VzQ2xlYXJ0ZXh0VHJhZmZpYz0idHJ1ZSIKICAgICAgICBhbmRyb2lkOnJlcXVlc3RMZWdhY3lFeHRlcm5hbFN0b3JhZ2U9InRydWUiCiAgICAgICAgYW5kcm9pZDp0aGVtZT0iQHN0eWxlL1RoZW1lLkFwcENvbXBhdC5Ob0FjdGlvbkJhciI+CiAgICAgICAgPGFjdGl2aXR5CiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpzY3JlZW5PcmllbnRhdGlvbj0ic2Vuc29yTGFuZHNjYXBlIgogICAgICAgICAgICBhbmRyb2lkOmNvbmZpZ0NoYW5nZXM9Im9yaWVudGF0aW9ufHNjcmVlblNpemV8a2V5Ym9hcmRIaWRkZW4iPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTiIgLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9hY3Rpdml0eT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+Cg=="))'
 
       - name: Build Debug APK
         run: |
