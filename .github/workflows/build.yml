@@ -17,41 +17,33 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Fix Manifest
+      - name: Generate Manifest
         run: |
           mkdir -p app/src/main
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
+          python3 -c '
+          a = "android:"
+          xml = f"""<?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://android.com">
-              <uses-permission name="android.permission.INTERNET" />
-              <uses-permission name="android.permission.READ_EXTERNAL_STORAGE" />
-              <uses-permission name="android.permission.WRITE_EXTERNAL_STORAGE" />
-              <uses-permission name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-              <uses-permission name="android.permission.REQUEST_INSTALL_PACKAGES" />
+              <uses-permission {a}name="android.permission.INTERNET" />
+              <uses-permission {a}name="android.permission.READ_EXTERNAL_STORAGE" />
+              <uses-permission {a}name="android.permission.WRITE_EXTERNAL_STORAGE" />
+              <uses-permission {a}name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+              <uses-permission {a}name="android.permission.REQUEST_INSTALL_PACKAGES" />
               <queries>
-                  <package name="com.valvesoftware.source" />
-                  <package name="in.celest.xash3d.hl" />
+                  <package {a}name="com.valvesoftware.source" />
+                  <package {a}name="in.celest.xash3d.hl" />
               </queries>
-              <application
-                  allowBackup="true"
-                  label="StandTop 2"
-                  usesCleartextTraffic="true"
-                  requestLegacyExternalStorage="true"
-                  theme="@style/Theme.AppCompat.NoActionBar">
-                  <activity
-                      name=".MainActivity"
-                      exported="true"
-                      screenOrientation="sensorLandscape"
-                      configChanges="orientation|screenSize|keyboardHidden">
+              <application {a}allowBackup="true" {a}label="StandTop 2" {a}usesCleartextTraffic="true" {a}requestLegacyExternalStorage="true" {a}theme="@style/Theme.AppCompat.NoActionBar">
+                  <activity {a}name=".MainActivity" {a}exported="true" {a}screenOrientation="sensorLandscape" {a}configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
-                          <action name="android.intent.action.MAIN" />
-                          <category name="android.intent.category.LAUNCHER" />
+                          <action {a}name="android.intent.action.MAIN" />
+                          <category {a}name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
-          </manifest>
-          EOF
-          sed -i 's/ \(name\|allowBackup\|label\|usesCleartextTraffic\|requestLegacyExternalStorage\|theme\|exported\|screenOrientation\|configChanges\)=/ android:\1=/g' app/src/main/AndroidManifest.xml
+          </manifest>"""
+          open("app/src/main/AndroidManifest.xml", "w").write(xml)
+          '
 
       - name: Build Debug APK
         run: |
