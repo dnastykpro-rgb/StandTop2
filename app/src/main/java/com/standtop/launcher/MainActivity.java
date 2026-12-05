@@ -1,11 +1,14 @@
 package com.standtop.launcher;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -21,12 +24,11 @@ import java.util.zip.ZipInputStream;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Вставь прямую ссылку на свой архив с кэшем в GitHub Releases
     private static final String CACHE_URL = "https://github.com";
     private static final String GAME_DIR = Environment.getExternalStorageDirectory() + "/srceng";
 
     private double gold = 500.00;
-    private String inventoryText = "Ваш инвентарь:\n• AKR \"Treasure Hunter\"\n• AWM \"Sport V2\"";
+    private String inventoryText = "ВАШ ИНВЕНТАРЬ:\n\n• AKR \"Treasure Hunter\"\n• AWM \"Sport V2\"";
 
     private TextView txtGold, txtInvList, txtEquipped, txtStatus;
     private ProgressBar progressBar;
@@ -37,69 +39,192 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         enableFullScreen();
-        setContentView(R.layout.activity_main);
         checkStoragePermission();
 
-        txtGold = findViewById(R.id.txtGold);
-        txtInvList = findViewById(R.id.txtInvList);
-        txtEquipped = findViewById(R.id.txtEquipped);
-        txtStatus = findViewById(R.id.txtStatus);
-        progressBar = findViewById(R.id.progressBar);
-        loaderScreen = findViewById(R.id.loaderScreen);
-        btnDownloadCache = findViewById(R.id.btnDownloadCache);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#12161F"));
 
-        // Проверка наличия кэша при запуске
+        LinearLayout lobby = new LinearLayout(this);
+        lobby.setOrientation(LinearLayout.HORIZONTAL);
+        root.addView(lobby, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout sidebar = new LinearLayout(this);
+        sidebar.setOrientation(LinearLayout.VERTICAL);
+        sidebar.setBackgroundColor(Color.parseColor("#0D1017"));
+        sidebar.setGravity(Gravity.CENTER_HORIZONTAL);
+        sidebar.setPadding(10, 30, 10, 10);
+        lobby.addView(sidebar, new LinearLayout.LayoutParams(220, -1));
+
+        Button btnPlay = makeNavBtn("ИГРАТЬ", "#FF9800", "#000000");
+        Button btnInv = makeNavBtn("СКЛАД", "#1E2430", "#FFFFFF");
+        Button btnShop = makeNavBtn("КЕЙСЫ", "#1E2430", "#FFFFFF");
+        Button btnMarket = makeNavBtn("РЫНОК", "#1E2430", "#FFFFFF");
+        sidebar.addView(btnPlay);
+        sidebar.addView(btnInv);
+        sidebar.addView(btnShop);
+        sidebar.addView(btnMarket);
+
+        LinearLayout mainArea = new LinearLayout(this);
+        mainArea.setOrientation(LinearLayout.VERTICAL);
+        mainArea.setPadding(32, 24, 32, 24);
+        lobby.addView(mainArea, new LinearLayout.LayoutParams(-1, -1));
+
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setOrientation(LinearLayout.HORIZONTAL);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        mainArea.addView(topBar, new LinearLayout.LayoutParams(-1, 100));
+
+        TextView title = new TextView(this);
+        title.setText("STANDTOP 2   |   Player_1001");
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(18);
+        title.setTypeface(null, Typeface.BOLD);
+        topBar.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        txtGold = new TextView(this);
+        txtGold.setText("G: 500.00");
+        txtGold.setTextColor(Color.parseColor("#FFC107"));
+        txtGold.setBackgroundColor(Color.parseColor("#1E2430"));
+        txtGold.setPadding(24, 12, 24, 12);
+        txtGold.setTypeface(null, Typeface.BOLD);
+        topBar.addView(txtGold);
+
+        FrameLayout content = new FrameLayout(this);
+        mainArea.addView(content, new LinearLayout.LayoutParams(-1, -1));
+
+        RelativeLayout tabPlay = new RelativeLayout(this);
+        txtEquipped = new TextView(this);
+        txtEquipped.setText("ЭКИПИРОВАНО:\nAKR \"Treasure Hunter\"");
+        txtEquipped.setTextColor(Color.WHITE);
+        txtEquipped.setTextSize(22);
+        txtEquipped.setTypeface(null, Typeface.BOLD);
+        RelativeLayout.LayoutParams eqParams = new RelativeLayout.LayoutParams(-2, -2);
+        eqParams.addRule(RelativeLayout.CENTER_VERTICAL);
+        tabPlay.addView(txtEquipped, eqParams);
+
+        Button btnLaunch = new Button(this);
+        btnLaunch.setText("ИГРАТЬ");
+        btnLaunch.setBackgroundColor(Color.parseColor("#FF9800"));
+        btnLaunch.setTextColor(Color.BLACK);
+        btnLaunch.setTextSize(20);
+        btnLaunch.setTypeface(null, Typeface.BOLD);
+        RelativeLayout.LayoutParams playParams = new RelativeLayout.LayoutParams(420, 130);
+        playParams.addRule(RelativeLayout.ALIGN_PARENT_END);
+        playParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        tabPlay.addView(btnLaunch, playParams);
+        content.addView(tabPlay, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout tabInv = new LinearLayout(this);
+        tabInv.setOrientation(LinearLayout.VERTICAL);
+        tabInv.setVisibility(View.GONE);
+        txtInvList = new TextView(this);
+        txtInvList.setText(inventoryText);
+        txtInvList.setTextColor(Color.WHITE);
+        txtInvList.setTextSize(17);
+        tabInv.addView(txtInvList);
+        content.addView(tabInv, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout tabShop = new LinearLayout(this);
+        tabShop.setOrientation(LinearLayout.VERTICAL);
+        tabShop.setVisibility(View.GONE);
+        Button btnOpenCase = new Button(this);
+        btnOpenCase.setText("ОТКРЫТЬ ORIGIN CASE (100 G)");
+        btnOpenCase.setBackgroundColor(Color.parseColor("#D32F2F"));
+        btnOpenCase.setTextColor(Color.WHITE);
+        btnOpenCase.setTypeface(null, Typeface.BOLD);
+        tabShop.addView(btnOpenCase, new LinearLayout.LayoutParams(520, 160));
+        content.addView(tabShop, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout tabMarket = new LinearLayout(this);
+        tabMarket.setOrientation(LinearLayout.VERTICAL);
+        tabMarket.setVisibility(View.GONE);
+        Button btnBuy = new Button(this);
+        btnBuy.setText("КУПИТЬ Karambit \"Gold\" — 350 G");
+        btnBuy.setBackgroundColor(Color.parseColor("#2E3748"));
+        btnBuy.setTextColor(Color.parseColor("#FFC107"));
+        tabMarket.addView(btnBuy, new LinearLayout.LayoutParams(560, 140));
+        content.addView(tabMarket, new FrameLayout.LayoutParams(-1, -1));
+        loaderScreen = new LinearLayout(this);
+        loaderScreen.setOrientation(LinearLayout.VERTICAL);
+        loaderScreen.setBackgroundColor(Color.parseColor("#0B0E14"));
+        loaderScreen.setGravity(Gravity.CENTER);
+        loaderScreen.setPadding(80, 40, 80, 40);
+
+        TextView bigLogo = new TextView(this);
+        bigLogo.setText("STANDTOP 2");
+        bigLogo.setTextColor(Color.parseColor("#FF9800"));
+        bigLogo.setTextSize(38);
+        bigLogo.setTypeface(null, Typeface.BOLD);
+        loaderScreen.addView(bigLogo);
+
+        txtStatus = new TextView(this);
+        txtStatus.setText("Кэш игры не найден в папке srceng");
+        txtStatus.setTextColor(Color.parseColor("#B0BEC5"));
+        txtStatus.setPadding(0, 24, 0, 24);
+        loaderScreen.addView(txtStatus);
+
+        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        loaderScreen.addView(progressBar, new LinearLayout.LayoutParams(-1, 30));
+
+        btnDownloadCache = new Button(this);
+        btnDownloadCache.setText("СКАЧАТЬ ИГРУ");
+        btnDownloadCache.setBackgroundColor(Color.parseColor("#FF9800"));
+        btnDownloadCache.setTextColor(Color.BLACK);
+        btnDownloadCache.setTypeface(null, Typeface.BOLD);
+        LinearLayout.LayoutParams dlParams = new LinearLayout.LayoutParams(380, 120);
+        dlParams.topMargin = 30;
+        loaderScreen.addView(btnDownloadCache, dlParams);
+
+        root.addView(loaderScreen, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
+
         File cstrike = new File(GAME_DIR + "/cstrike");
         if (cstrike.exists() && cstrike.isDirectory()) {
             loaderScreen.setVisibility(View.GONE);
         }
 
+        btnPlay.setOnClickListener(v -> showTab(tabPlay, tabInv, tabShop, tabMarket));
+        btnInv.setOnClickListener(v -> showTab(tabInv, tabPlay, tabShop, tabMarket));
+        btnShop.setOnClickListener(v -> showTab(tabShop, tabPlay, tabInv, tabMarket));
+        btnMarket.setOnClickListener(v -> showTab(tabMarket, tabPlay, tabInv, tabShop));
         btnDownloadCache.setOnClickListener(v -> startDownload());
 
-        // Переключение вкладок
-        View tabPlay = findViewById(R.id.tabPlay);
-        View tabInv = findViewById(R.id.tabInv);
-        View tabShop = findViewById(R.id.tabShop);
-        View tabMarket = findViewById(R.id.tabMarket);
-
-        findViewById(R.id.btnTabPlay).setOnClickListener(v -> showTab(tabPlay, tabInv, tabShop, tabMarket));
-        findViewById(R.id.btnTabInv).setOnClickListener(v -> showTab(tabInv, tabPlay, tabShop, tabMarket));
-        findViewById(R.id.btnTabShop).setOnClickListener(v -> showTab(tabShop, tabPlay, tabInv, tabMarket));
-        findViewById(R.id.btnTabMarket).setOnClickListener(v -> showTab(tabMarket, tabPlay, tabInv, tabShop));
-
-        // Открытие кейса
-        findViewById(R.id.btnOpenCase).setOnClickListener(v -> {
+        btnOpenCase.setOnClickListener(v -> {
             if (gold >= 100) {
                 gold -= 100;
                 String[] drops = {"M4 \"Necromancer\"", "USP \"Genesis\"", "Butterfly \"Legacy\""};
                 String win = drops[new Random().nextInt(drops.length)];
                 addSkin(win);
-                Toast.makeText(this, "Выпал скин: " + win, Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, "Недостаточно Gold!", Toast.LENGTH_SHORT).show();
-            }
+                Toast.makeText(this, "Выпало: " + win, Toast.LENGTH_SHORT).show();
+            } else Toast.makeText(this, "Недостаточно Gold!", Toast.LENGTH_SHORT).show();
         });
 
-        // Покупка на рынке
-        findViewById(R.id.btnBuyKarambit).setOnClickListener(v -> {
+        btnBuy.setOnClickListener(v -> {
             if (gold >= 350) {
                 gold -= 350;
                 addSkin("Karambit \"Gold\"");
                 Toast.makeText(this, "Куплено на рынке!", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, "Недостаточно Gold!", Toast.LENGTH_SHORT).show();
-            }
+            } else Toast.makeText(this, "Недостаточно Gold!", Toast.LENGTH_SHORT).show();
         });
 
-        // Запуск CS: Source Mobile
-        findViewById(R.id.btnLaunchGame).setOnClickListener(v -> {
+        btnLaunch.setOnClickListener(v -> {
             Intent launchIntent = getPackageManager().getLaunchIntentForPackage("com.valvesoftware.source");
-            if (launchIntent != null) {
-                startActivity(launchIntent);
-            } else {
-                Toast.makeText(this, "Установите APK клиента Source Engine!", Toast.LENGTH_LONG).show();
-            }
+            if (launchIntent != null) startActivity(launchIntent);
+            else Toast.makeText(this, "Установите APK клиента Source Engine!", Toast.LENGTH_LONG).show();
         });
+    }
+
+    private Button makeNavBtn(String text, String bg, String fg) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setBackgroundColor(Color.parseColor(bg));
+        b.setTextColor(Color.parseColor(fg));
+        b.setTypeface(null, Typeface.BOLD);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(180, 110);
+        p.bottomMargin = 16;
+        b.setLayoutParams(p);
+        return b;
     }
 
     private void addSkin(String skinName) {
@@ -146,10 +271,9 @@ public class MainActivity extends AppCompatActivity {
                 output.close();
                 input.close();
 
-                runOnUiThread(() -> txtStatus.setText("Распаковка файлов игры..."));
+                runOnUiThread(() -> txtStatus.setText("Распаковка файлов..."));
                 unzip(zipFile, dir);
                 zipFile.delete();
-
                 runOnUiThread(() -> loaderScreen.setVisibility(View.GONE));
             } catch (Exception e) {
                 runOnUiThread(() -> {
